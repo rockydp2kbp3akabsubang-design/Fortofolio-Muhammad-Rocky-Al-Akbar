@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi | Nama Kamu</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Kustomisasi CSS -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #4f46e5;
+            --secondary: #64748b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #38bdf8;
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            color: var(--dark);
+        }
+        
+        .text-primary-custom { color: var(--primary); }
+        .bg-primary-custom { background-color: var(--primary); }
+        
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        
+        .navbar-nav .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: var(--dark) !important;
+            margin: 0 12px;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            padding-top: 80px;
+            background: linear-gradient(135deg, #eef2ff 0%, #dbeafe 100%);
+        }
+        
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 20px 60px rgba(79, 70, 229, 0.2);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.35);
+        }
+        
+        .btn-outline-custom {
+            border-color: var(--primary);
+            color: var(--primary);
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .section-title {
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 60px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+            transform: translateX(-50%);
+        }
+        
+        .skill-card, .project-card {
+            border: none;
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+        
+        .skill-card:hover, .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar-custom {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 10px;
+        }
+        
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-size: 18px;
+            transition: all 0.3s ease;
+            margin: 0 8px;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background-color: var(--dark);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="80">
+
+    <!-- ============= NAVBAR ============= -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-primary-custom" href="#home">Muhammad Rocky Al-Akbar</a>
+            
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#home">Skils</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Keahlian</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Proyek</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============= HERO SECTION ============= -->
+    <section id="home" class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center text-center text-lg-start">
+                <div class="col-lg-5 mb-5 mb-lg-0">
+                    <img src="assets/img/profile.jpg"  alt="Foto Profil" class="profile-img rounded-circle img-fluid">
+                </div>
+                <div class="col-lg-7">
+                    <h4 class="text-secondary mb-2">👋 Saya</h4>
+                    <h1 class="display-3 fw-bold mb-3">Muhammad Rocky Al-Akbar</h1>
+                    <h3 class="text-primary-custom fw-semibold mb-4">Mahasiswa Teknik Komputer dan Jaringan</h3>
+                    <p class="lead text-secondary mb-5 mx-auto mx-lg-0" style="max-width: 550px;">
+                         Halo! Saya seorang mahasiswa yang tertarik dengan dunia desain dan pemrograman web. 
+                         Saya percaya bahwa desain yang baik bukan hanya terlihat cantik, tetapi juga memudahkan pengguna.
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                        <a href="#contact" class="btn btn-primary-custom text-white">Hubungi Saya</a>
+                        <a href="#portfolio" class="btn btn-outline-custom">Lihat Karya</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= TENTANG SAYA ============= -->
+    <section id="about" class="bg-white">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Tentang Saya</h2>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h3 class="fw-semibold mb-4">Siapa Saya?</h3>
+                    <p class="text-secondary mb-4">
+                        Saya adalah seorang mahasiswa kelas karyawan yang disiplin, bertanggung jawab, dan mampu mengelola waktu dengan sangat baik untuk menyeimbangkan pekerjaan dan pendidikan. 
+                    </p>
+                    <p class="text-secondary mb-5">
+                        Saya terus belajar hal baru untuk meningkatkan kemampuan saya dalam membuat antarmuka yang ramah pengguna 
+                        dan fungsional. Tujuan saya adalah menciptakan solusi digital yang bermakna.
+                        Saya memiliki kemampuan komunikasi yang baik, bekerja secara teliti, serta mampu bekerja mandiri maupun dalam tim. 
+                        Saya berkomitmen untuk terus berkembang, meningkatkan kompetensi, dan menyelesaikan studi sambil berkontribusi positif di lingkungan kerja.
+                    </p>
+                    
+                    <div class="row gy-3">
+                        <div class="col-sm-6">
+                            <p><strong>Nama:</strong> Muhammad Rocky Al-Akbar</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p><strong>Asal:</strong> Kota Subang, Jawa Barat</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p><strong>Email:</strong> muhammadmrokyalakbar@gmail.com</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p><strong>Status:</strong> Mahasiswa Bekerja</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop" 
+                         alt="Bekerja" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= KEAHLIAN ============= -->
+    <section id="skills" class="bg-light">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Keahlian Saya</h2>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Kartu Keahlian 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card skill-card p-4 h-100">
+                        <div class="icon-box mb-3 text-center">
+                            <i class="bi bi-code-slash text-primary-custom" style="font-size: 40px;"></i>
+                        </div>
+                        <h5 class="text-center fw-semibold mb-3">Pengembangan Web</h5>
+                        <p class="text-secondary text-center small mb-4">HTML,Bootstrap, JavaScript</p>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar progress-bar-custom" role="progressbar" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kartu Keahlian 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card skill-card p-4 h-100">
+                        <div class="icon-box mb-3 text-center">
+                            <i class="bi bi-palette text-primary-custom" style="font-size: 40px;"></i>
+                        </div>
+                        <h5 class="text-center fw-semibold mb-3">Desain Grafis</h5>
+                        <p class="text-secondary text-center small mb-4">Figma, Canva</p>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar progress-bar-custom" role="progressbar" style="width: 78%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kartu Keahlian 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card skill-card p-4 h-100">
+                        <div class="icon-box mb-3 text-center">
+                            <i class="bi bi-lightbulb text-primary-custom" style="font-size: 40px;"></i>
+                        </div>
+                        <h5 class="text-center fw-semibold mb-3">Kreativitas</h5>
+                        <p class="text-secondary text-center small mb-4">Ide Kreatif, Pemecahan Masalah</p>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar progress-bar-custom" role="progressbar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= PORTOFOLIO PROYEK ============= -->
+    <section id="portfolio" class="bg-white">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Karya Saya</h2>
+                <p class="text-secondary mb-5">Beberapa proyek yang pernah saya kerjakan</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Proyek 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card h-100">
+                        <img src="https://images.unsplash.com/photo-1467232004584-aec33b5c43a0?w=500&h=300&fit=crop" 
+                             class="card-img-top" alt="Proyek 1">
+                        <div class="card-body">
+                            <span class="badge bg-primary-custom mb-2">Web Design</span>
+                            <h5 class="card-title">Website Toko Buku</h5>
+                            <p class="card-text text-secondary small">Membuat tampilan toko buku online yang sederhana dan menarik.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyek 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card h-100">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=300&fit=crop" 
+                             class="card-img-top" alt="Proyek 2">
+                        <div class="card
